@@ -102,6 +102,8 @@ workflows:
 
       - architect/run-tests-with-ats:
           name: execute chart tests
+          context: architect
+          app-test-suite_container_tag: "1.1.1"
           filters:
             branches:
               ignore:
@@ -199,7 +201,7 @@ jobs:
 
       - run:
           name: Run tests
-          command: yarn run test --maxWorkers 4
+          command: yarn run test --maxWorkers=2
 
   build:
     <<: *defaults

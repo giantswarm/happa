@@ -37,6 +37,8 @@ tsconfig.tsbuildinfo
 
 # app-test-suite
 /ats/test_results*.xml
+/ats/.venv/
+/ats/__pycache__/
 
 # Python virtual environments
 /venv
