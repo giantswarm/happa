@@ -1,6 +1,6 @@
 version: 2.1
 orbs:
-  architect: giantswarm/architect@10.18.0
+  architect: giantswarm/architect@10.20.0
 
 defaults: &defaults
   working_directory: ~/happa
@@ -102,6 +102,7 @@ workflows:
 
       - architect/run-tests-with-ats:
           name: execute chart tests
+          context: architect
           filters:
             branches:
               ignore:
@@ -199,7 +200,7 @@ jobs:
 
       - run:
           name: Run tests
-          command: yarn run test --maxWorkers 4
+          command: yarn run test --maxWorkers=2
 
   build:
     <<: *defaults
